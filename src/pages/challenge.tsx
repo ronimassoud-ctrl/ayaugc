@@ -140,7 +140,7 @@ const Challenge = () => {
       <Section>
         <div className="grid items-center gap-12 md:grid-cols-[1fr_1.3fr]">
           <div className="grid max-w-[420px] grid-cols-2 gap-4">
-            {[photos.selfie, photos.chair].map((p) => <PhoneFrame key={p.src} image={p.src} label={p.alt} />)}
+            {[photos.smile, photos.window].map((p) => <PhoneFrame key={p.src} image={p.src} label={p.alt} />)}
           </div>
           <div>
             <Eyebrow>{t.meet.eyebrow}</Eyebrow>

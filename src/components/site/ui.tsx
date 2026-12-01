@@ -213,14 +213,23 @@ export const CheckList = ({ items, icon = "check", onPine = false, className }: 
   </ul>
 );
 
-/** Numbered steps with serif Pine numbers (01, 02...). */
-/** Numbered steps; an optional `label` (e.g. "Day 2 to 3") sits as an eyebrow between the number and the title. */
-export const Steps = ({ items, className }: { items: { title: string; label?: string; body?: React.ReactNode }[]; className?: string }) => (
-  <ol className={cn("stagger grid gap-8 md:grid-cols-2 lg:grid-cols-4", className)}>
+/**
+ * Numbered steps with serif Pine numbers (01, 02...); an optional `label` (e.g. "Day 2 to 3") sits as an eyebrow
+ * between the number and the title. `centered`: a 2 x 2 grid on phones, one row of four from 720 px (tablets and up),
+ * with the grid centred on the page and each step centred in its column (used for the short Home day steps).
+ */
+export const Steps = ({ items, className, centered = false }: { items: { title: string; label?: string; body?: React.ReactNode }[]; className?: string; centered?: boolean }) => (
+  <ol className={cn(
+    "stagger grid",
+    centered ? "mx-auto max-w-4xl grid-cols-2 gap-x-6 gap-y-10 text-center md:grid-cols-4" : "gap-8 md:grid-cols-2 lg:grid-cols-4",
+    className,
+  )}>
     {items.map((s, i) => (
       <li key={s.title}>
         <span className="num block text-[44px] leading-none">{String(i + 1).padStart(2, "0")}</span>
-        {s.label && <p className="eyebrow mt-4">{s.label}</p>}
+        {s.label && (
+          <p className="eyebrow mt-4">{s.label}</p>
+        )}
         <h3 className={cn("h4", s.label ? "mt-1" : "mt-4")}>{s.title}</h3>
         {s.body && <p className="supporting mt-2">{s.body}</p>}
       </li>

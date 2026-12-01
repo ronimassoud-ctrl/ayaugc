@@ -25,7 +25,6 @@ export const samples: Sample[] = [
   sample("1256", "Home · Bedding"),
   sample("1257", "Beauty · Salon visit"),
   sample("1266", "Wellness · Experience"),
-  sample("0619", "Talking to camera · Tips"),
   sample("1265", "Travel · Resort"),
   sample("1260", "Home · Cosy routine"),
   sample("1263", "Food · Talking to camera"),
@@ -37,12 +36,14 @@ const photo = (name: string, alt: string): Photo => ({ src: `${base}photos/${nam
 
 /** 4:5 portraits (720x900) for the "Meet Aya" section on Home and the About hero. */
 export const portraits = {
-  home: photo("aya-portrait-home", "Aya on a rattan chair, scrolling her phone"),
-  about: photo("aya-portrait-about", "Aya working on her laptop in a cafe with an iced matcha"),
+  home: photo("aya-portrait-home", "Aya slipping her phone into her pocket, a portrait of her on the screen"),
+  about: photo("aya-portrait-about", "Aya in window light, a purple shirt, tucking her hair behind her ear"),
 };
 
-/** 9:16 photos of Aya at work (360x640 tiles). */
+/** 9:16 photos of Aya (360x640 tiles; the two newest portraits are 540x960). */
 export const photos = {
+  smile: photo("photo-smile", "Aya smiling, resting her chin on her hand"),
+  window: photo("photo-window", "Aya in window light, a purple shirt, tucking her hair behind her ear"),
   phone: photo("photo-phone", "Aya holding up her phone with a portrait on screen"),
   product: photo("photo-product", "Aya holding a skincare jar up to the camera"),
   chair: photo("photo-chair", "Aya on a rattan chair, scrolling her phone"),

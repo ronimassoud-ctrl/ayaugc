@@ -79,7 +79,6 @@ export const site = {
     about: [
       "I started making UGC content without really planning to. I filmed a simple video for a product I was already using, just to see what would happen. It did better than anything I'd ever posted for myself. That was enough to make me take it seriously, and two years ago I left my full-time job to do this properly.",
       "For a while I took whatever rate a brand offered, because I didn't know what else to ask for. Once I actually worked out the time behind one video (the concept, the filming, the editing, the back-and-forth), I realized I was being paid for a fraction of the work. That's when I built my own pricing, usage terms and contracts, instead of using whatever the brand sent over.",
-      "[Paragraph 3: what a working week looks like now.]",
     ],
   },
 

@@ -139,8 +139,8 @@ const Home = () => {
             </Card>
           ))}
         </div>
-        <Steps items={t.brands.steps} className="mt-12" />
-        <div className="mt-10"><Btn to="/brands" variant="secondary">{t.brands.cta}</Btn></div>
+        <Steps items={t.brands.steps} centered className="mt-12" />
+        <div className="mt-10 flex justify-center"><Btn to="/brands" variant="secondary">{t.brands.cta}</Btn></div>
       </Section>
 
       {/* 5.6 About Aya */}
