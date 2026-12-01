@@ -15,7 +15,7 @@ const sample = (n: string, label: string): Sample => ({
   thumb: `${base}work/work-${n}-sm.jpg`,
 });
 
-/** Every sample, in the order the For brands page shows them (the first nine). */
+/** Every sample, in the order the For brands page shows them (the first six). */
 export const samples: Sample[] = [
   sample("1274", "Skincare · Product demo"),
   sample("1264", "Tech · Product demo"),
@@ -51,3 +51,31 @@ export const photos = {
   selfie: photo("photo-selfie", "Aya smiling at the camera"),
   cafe: photo("photo-cafe", "Aya working on her laptop in a cafe with an iced matcha"),
 };
+
+export type BrandLogo = { name: string; src: string; /** Height multiplier so tall or square marks look as big as wide ones. */ scale?: number };
+const logo = (file: string, name: string, scale?: number): BrandLogo => ({ name, src: `${base}logos/${file}.webp`, scale });
+
+/**
+ * Brands Aya has made content for, shown as a drifting strip on For brands (needs each brand's permission, like the
+ * footage). Transparent WebP, 120 px tall at most; drawn as one-colour marks by LogoMarquee.
+ */
+export const brandLogos: BrandLogo[] = [
+  logo("amazon", "Amazon", 1.3),
+  logo("noon", "noon", 1.3),
+  logo("volkswagen", "Volkswagen", 1.3),
+  logo("panasonic", "Panasonic", 0.7),
+  logo("dubai-mall-emaar", "The Dubai Mall by Emaar"),
+  logo("tabby", "tabby", 1.4),
+  logo("acer", "Acer", 0.8),
+  logo("herbal-essences", "Herbal Essences", 1.9),
+  logo("canva", "Canva"),
+  logo("skoda-green", "Skoda", 1.3),
+  logo("trip-com", "Trip.com", 0.9),
+  logo("holland-and-barrett", "Holland & Barrett", 1.2),
+  logo("kitopi", "Kitopi", 0.8),
+  logo("brands-for-less", "Brands For Less", 1.7),
+  logo("ecovacs", "Ecovacs", 0.9),
+  logo("grenade", "Grenade", 1.5),
+  logo("urban-company", "Urban Company"),
+  logo("aiza", "Aiza", 1.1),
+];

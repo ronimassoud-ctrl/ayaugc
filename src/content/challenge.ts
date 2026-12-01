@@ -4,6 +4,9 @@ import { site } from "@/config/site";
 // Kept apart from the layout so an Arabic file can sit beside it later.
 const c = site.challenge;
 const skillsNote = "This is a skills program, not an income guarantee.";
+/** True until the early-bird and waitlist price ends; the page switches to the full price by itself after that. */
+const earlyBird = Date.now() < new Date(c.earlyBirdUntil).getTime();
+const priceNow = earlyBird ? c.earlyBirdPrice : c.price;
 
 export type FaqItem = { q: string; a: string; link?: { label: string; to: string } };
 
@@ -13,7 +16,7 @@ export const challengeContent = {
     lockupLabel: ["Day UGC", "Creator", "Challenge"],
     title: "From first deal to fully booked.",
     body: "Fifteen days, one lesson unlocked daily on the platform, a small challenge to apply it, a WhatsApp community, and two 1:1 sessions with me: one to set your goals, one to map what's next.",
-    meta: [`Starts ${c.startDate}`],
+    meta: earlyBird ? [`Starts ${c.startDate}`, `${c.earlyBirdPrice} until ${c.earlyBirdEnds}`] : [`Starts ${c.startDate}`, c.price],
     refund: "Refund policy",
     note: skillsNote,
   },
@@ -116,11 +119,15 @@ export const challengeContent = {
 
   proof: { title: "From creators who've done it" },
 
-  // The join card. No price while pricing is being decided: the start date is the big statement instead.
+  // The join card: the price is the big statement; the full price is struck through while the early-bird lasts.
   price: {
-    eyebrow: "Cohort starts",
-    amount: c.startDate,
-    terms: "Fixed-date cohort. The waitlist hears first when doors open.",
+    eyebrow: earlyBird ? "Early-bird and waitlist price" : "The 15-Day Challenge",
+    amount: priceNow,
+    was: earlyBird ? c.price : undefined,
+    wasLabel: "Full price",
+    terms: earlyBird
+      ? `One payment. This price ends ${c.earlyBirdEnds}, then it's ${c.price}. Cohort starts ${c.startDate}.`
+      : `One payment. Fixed-date cohort, starts ${c.startDate}.`,
     includes: [
       "Daily lessons unlocked on the platform",
       "The challenge WhatsApp community",
@@ -142,7 +149,8 @@ export const challengeContent = {
       { q: "What do I need?", a: "A recent smartphone and the free CapCut app.", link: { label: "My equipment list is here", to: site.equipmentUrl } },
       { q: "How does it work day to day?", a: "A new lesson is unlocked daily." },
       { q: "When are my 1:1 sessions?", a: c.checkInBooking },
-      { q: "What if I miss a day?", a: "Catch up whenever you like. The ebooks are yours to keep." },
+      { q: "Where do I find the lessons?", a: "In your student area. After you register you'll get an email to set your password, then you log in with the email you bought with. The Student login link at the bottom of every page takes you there." },
+      { q: "What if I miss a day?", a: `Catch up whenever you like. Every lesson stays open in your student area for ${c.accessPeriod}, and the PDF ebooks are yours to keep.` },
       { q: "Is it in English or Arabic?", a: c.language },
       { q: "Will I make money?", a: `That depends on the work you put in and on the market. ${skillsNote}` },
       { q: "Can I get a refund?", a: "Yes, within the", link: { label: "refund policy", to: "/refunds" } },
@@ -156,5 +164,5 @@ export const challengeContent = {
     fallback: "Not ready? Send me the free guide",
   },
 
-  sticky: { starts: `Starts ${c.startDate}`, price: c.short, button: "Join" },
+  sticky: { starts: `Starts ${c.startDate}`, price: priceNow, button: "Join" },
 };

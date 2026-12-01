@@ -3,7 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Instagram, Mail, MapPin, Menu, X } from "lucide-react";
 import { nav, site } from "@/config/site";
-import { challengeCta, isPlaceholder } from "@/config/challenge";
+import { challengeCta, isPlaceholder, systemeTarget } from "@/config/challenge";
 import { cn } from "@/lib/utils";
 import { Btn, Wrap } from "@/components/site/ui";
 import PageWash, { type WashName } from "@/components/site/page-wash";
@@ -94,7 +94,13 @@ const Header = () => {
                     ))}
                   </ul>
                 </nav>
-                <Btn to={cta.to} onClick={() => setOpen(false)} className="mt-8 w-full">{cta.label}</Btn>
+                <div className="mt-8">
+                  <Btn to={cta.to} onClick={() => setOpen(false)} className="w-full">{cta.label}</Btn>
+                  {/* Challenge participants: straight to the lessons (inert until the Systeme.io course exists). */}
+                  <div className="mt-4 text-center">
+                    <Btn to={site.challenge.lessonsUrl} systeme variant="link" onClick={() => setOpen(false)}>Student login</Btn>
+                  </div>
+                </div>
               </Wrap>
             </Dialog.Content>
           </Dialog.Portal>
@@ -129,15 +135,23 @@ const AnnouncementBand = () => {
   );
 };
 
-const FooterLink = ({ to, children }: { to: string; children: React.ReactNode }) => {
+/** `systeme` marks a Systeme.io page (the student area): it opens like the other funnel links, in a new tab for now. */
+const FooterLink = ({ to, systeme = false, children }: { to: string; systeme?: boolean; children: React.ReactNode }) => {
   const cls = "inline-flex min-h-11 items-center text-beige transition-colors duration-brand hover:text-mint";
   if (isPlaceholder(to)) return <span className="inline-flex min-h-11 items-center text-beige">{children}</span>;
-  return to.startsWith("/") ? <Link to={to} className={cls}>{children}</Link> : <a href={to} className={cls}>{children}</a>;
+  if (to.startsWith("/")) return <Link to={to} className={cls}>{children}</Link>;
+  const newTab = systeme && "target" in systemeTarget;
+  return (
+    <a href={to} className={cls} {...(systeme ? systemeTarget : {})}>
+      {children}
+      {newTab && <span className="sr-only"> (opens in a new tab)</span>}
+    </a>
+  );
 };
 
 const footerColumns = [
   { title: "AYA UGC Studio", links: [{ label: "For brands", to: "/brands" }, { label: "Request a quote", to: "/brands#quote" }] },
-  { title: "AYA UGC School", links: [{ label: "15-Day Challenge", to: "/challenge" }, { label: "Free guide", to: "/free-guide" }, { label: "Templates", to: "/templates" }] },
+  { title: "AYA UGC School", links: [{ label: "15-Day Challenge", to: "/challenge" }, { label: "Free guide", to: "/free-guide" }, { label: "Templates", to: "/templates" }, { label: "Student login", to: site.challenge.lessonsUrl, systeme: true }] },
   { title: "AYA UGC", links: [{ label: "About", to: "/about" }, { label: "Contact", to: "/contact" }, { label: "Equipment list", to: site.equipmentUrl }] },
 ];
 
@@ -174,7 +188,7 @@ const Footer = ({ stickyBarSpace = false }: { stickyBarSpace?: boolean }) => (
             <div key={col.title}>
               <h2 className="text-[13px] font-semibold uppercase tracking-[0.16em] text-beige">{col.title}</h2>
               <ul className="mt-3">
-                {col.links.map((l) => <li key={l.label}><FooterLink to={l.to}>{l.label}</FooterLink></li>)}
+                {col.links.map((l) => <li key={l.label}><FooterLink to={l.to} systeme={"systeme" in l}>{l.label}</FooterLink></li>)}
               </ul>
             </div>
           ))}

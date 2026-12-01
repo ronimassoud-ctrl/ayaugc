@@ -1,0 +1,75 @@
+/* Brand logo strip (logo-marquee.tsx): two copies of the row slide left by exactly one copy's width, then repeat. */
+.logo-marquee {
+  --logo-h: 32px;
+  --logo-gap: 48px;
+  overflow: hidden;
+  /* Soft fade at both edges so logos drift in and out instead of being cut off. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+@media (min-width: 720px) {
+  .logo-marquee {
+    --logo-h: 40px;
+    --logo-gap: 72px;
+  }
+}
+
+.logo-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee calc(var(--logo-count, 12) * 3.2s) linear infinite;
+}
+.logo-marquee:hover .logo-marquee__track {
+  animation-play-state: paused;
+}
+
+.logo-marquee__row {
+  display: flex;
+  align-items: center;
+  gap: var(--logo-gap);
+  /* Same space after the last logo as between logos, so the seam is invisible. */
+  padding-inline-end: var(--logo-gap);
+}
+
+.logo-marquee__item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: calc(var(--logo-h) * 2);
+}
+
+/* One-colour marks: any original (white, colour, textured) becomes a dark Ink-toned silhouette on Beige. */
+.logo-marquee__logo {
+  display: block;
+  width: auto;
+  height: calc(var(--logo-h) * var(--logo-scale, 1));
+  max-width: none;
+  filter: brightness(0);
+  opacity: 0.72;
+}
+
+@keyframes logo-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Reduced motion: no drift; one still row that wraps, copy hidden. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .logo-marquee__track {
+    width: auto;
+    animation: none;
+  }
+  .logo-marquee__row {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 24px;
+    padding-inline-end: 0;
+  }
+  .logo-marquee__row[aria-hidden] {
+    display: none;
+  }
+}

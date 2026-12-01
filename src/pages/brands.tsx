@@ -6,7 +6,8 @@ import { Btn, Card, CheckboxGroup, Eyebrow, Field, H1, H2, PhoneFrame, Rise, Sec
 import { controlClass, selectClass, selectStyle, submitClass } from "@/components/site/styles";
 import { site } from "@/config/site";
 import { meta } from "@/config/seo";
-import { photos, samples } from "@/config/media";
+import { brandLogos, photos, samples } from "@/config/media";
+import LogoMarquee from "@/components/site/logo-marquee";
 import { isPlaceholder } from "@/config/challenge";
 import { openMailto } from "@/lib/mailto";
 import { brandsContent as t, type QuoteField } from "@/content/brands";
@@ -96,6 +97,12 @@ const Brands = () => (
           </div>
         </Rise>
       </Wrap>
+    </section>
+
+    {/* Brands Aya has worked with: one-colour logos drifting right to left, full width. */}
+    <section aria-label={t.logos.label} className="pb-4">
+      <Wrap><p className="caption text-center">{t.logos.label}</p></Wrap>
+      <LogoMarquee logos={brandLogos} label={t.logos.label} className="mt-6" />
     </section>
 
     {/* 7.2 Recent work: Aya's sample videos (src/config/media.ts), shown with each brand's permission. */}

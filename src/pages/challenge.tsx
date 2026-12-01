@@ -187,6 +187,7 @@ const Challenge = () => {
             <Card variant="pine" className="text-center md:p-12">
               <p className="eyebrow text-beige">{t.price.eyebrow}</p>
               <p className="h1 mt-4 font-display italic text-mint">{t.price.amount}</p>
+              {t.price.was && <p className="mt-1 text-beige/85"><span className="sr-only">{t.price.wasLabel} </span><s>{t.price.was}</s></p>}
               <p className="supporting mt-2 text-beige/85">{t.price.terms}</p>
               <CheckList items={t.price.includes} onPine className="mt-8 text-start" />
               <p className="supporting mt-6 text-start text-beige/85">{t.price.addOn}</p>

@@ -29,19 +29,28 @@ export const site = {
     short: "15-Day Challenge",
     tagline: "From first deal to fully booked",
     // Drives every challenge CTA on the site (see src/config/challenge.ts).
-    status: "waitlist" as ChallengeStatus,
-    // Not shown on the site while pricing is being decided; keep it here for when it returns.
-    price: "[challenge price]",
-    earlyBirdPrice: "[AED early-bird price]",
+    // "early-bird" until 4 December (AED 737), then "open" (AED 957; swap the Systeme.io price plan the same day).
+    status: "early-bird" as ChallengeStatus,
+    // Confirmed 1 Dec 2026: full price AED 957, discounted to AED 737. The space after AED is a non-breaking space
+    // (U+00A0) so the price never splits across two lines.
+    price: "AED 957",
+    earlyBirdPrice: "AED 737",
     priceAnnounceDate: "[price announcement date]",
-    earlyBirdEnds: "[early-bird end date]",
+    // AED 737 is the early-bird and waitlist price until the end of 4 December (Dubai time), then AED 957.
+    earlyBirdEnds: "4 December",
+    earlyBirdUntil: "2026-12-05T00:00:00+04:00",
     startDate: "7 December 2026",
     closeDate: "[doors-close date]",
     portfolioVideos: "At least 3",
     // Two 1:1 sessions with Aya during the 15 days (one to set goals, one to map what's next), booked through a link.
     checkInBooking: "You'll get a booking link when you register.",
     language: "The lessons will be in English. You can request Arabic ebooks if you prefer.",
-    checkoutUrl: "[Systeme.io checkout URL]",
+    // Systeme.io funnel "15-Day Challenge Checkout" (built 1 Dec 2026): order form with the templates order bump.
+    checkoutUrl: `${systeme}/join-challenge`,
+    // Systeme.io course (member area) where buyers log in to the daily lessons: footer and mobile menu "Student login".
+    lessonsUrl: `${systeme}/school/course/15-day-challenge`,
+    // How long the lessons stay open in the member area after the challenge ends.
+    accessPeriod: "[access period]",
     // Live Systeme.io waitlist page: a sign-up form ("Join the waitlist & save") that moves people to the next funnel step.
     waitlistUrl: `${systeme}/waitlist`,
   },
@@ -68,7 +77,7 @@ export const site = {
   legal: {
     updated: "[date]",
     whatsappVisibility: "visible to the community admins and other members [confirm]",
-    challengeRefund: "[Refund window and conditions, e.g. full refund up to day [x] if you've completed the first tasks.]",
+    challengeRefund: "[Refund window and conditions, e.g. full refund up to day [x] if you've completed the first tasks.] A refund ends your access to the lessons and the WhatsApp community.",
     templatesRefund: "[Refund terms for digital downloads.]",
   },
 

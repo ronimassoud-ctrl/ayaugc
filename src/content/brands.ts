@@ -18,9 +18,11 @@ export const brandsContent = {
     caption: `${site.brandsCount} brands · English and Arabic · Based in Dubai`,
   },
 
+  logos: { label: "Brands I've made content for" },
+
   work: {
     title: "Recent work",
-    samples: 9,
+    samples: 6,
   },
 
   services: {
