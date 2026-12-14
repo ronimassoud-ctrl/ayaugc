@@ -7,6 +7,9 @@ const skillsNote = "This is a skills program, not an income guarantee.";
 /** True until the early-bird and waitlist price ends; the page switches to the full price by itself after that. */
 const earlyBird = Date.now() < new Date(c.earlyBirdUntil).getTime();
 const priceNow = earlyBird ? c.earlyBirdPrice : c.price;
+/** While false (site.challenge.announced), no start date or price appears anywhere on the page. */
+const announced = c.announced;
+const soon = "Next cohort opening soon";
 
 export type FaqItem = { q: string; a: string; link?: { label: string; to: string } };
 
@@ -16,7 +19,9 @@ export const challengeContent = {
     lockupLabel: ["Day UGC", "Creator", "Challenge"],
     title: "From first deal to fully booked.",
     body: "Fifteen days, one lesson unlocked daily on the platform, a small challenge to apply it, a WhatsApp community, and two 1:1 sessions with me: one to set your goals, one to map what's next.",
-    meta: earlyBird ? [`Starts ${c.startDate}`, `${c.earlyBirdPrice} until ${c.earlyBirdEnds}`] : [`Starts ${c.startDate}`, c.price],
+    meta: !announced
+      ? [soon, "The waitlist hears first"]
+      : earlyBird ? [`Starts ${c.startDate}`, `${c.earlyBirdPrice} until ${c.earlyBirdEnds}`] : [`Starts ${c.startDate}`, c.price],
     refund: "Refund policy",
     note: skillsNote,
   },
@@ -121,13 +126,15 @@ export const challengeContent = {
 
   // The join card: the price is the big statement; the full price is struck through while the early-bird lasts.
   price: {
-    eyebrow: earlyBird ? "Early-bird and waitlist price" : "The 15-Day Challenge",
-    amount: priceNow,
-    was: earlyBird ? c.price : undefined,
+    eyebrow: announced && earlyBird ? "Early-bird and waitlist price" : "The 15-Day Challenge",
+    amount: announced ? priceNow : "Opening soon",
+    was: announced && earlyBird ? c.price : undefined,
     wasLabel: "Full price",
-    terms: earlyBird
-      ? `One payment. This price ends ${c.earlyBirdEnds}, then it's ${c.price}. Cohort starts ${c.startDate}.`
-      : `One payment. Fixed-date cohort, starts ${c.startDate}.`,
+    terms: !announced
+      ? "Join the waitlist and you'll be the first to hear the next dates."
+      : earlyBird
+        ? `One payment. This price ends ${c.earlyBirdEnds}, then it's ${c.price}. Cohort starts ${c.startDate}.`
+        : `One payment. Fixed-date cohort, starts ${c.startDate}.`,
     includes: [
       "Daily lessons unlocked on the platform",
       "The challenge WhatsApp community",
@@ -135,7 +142,7 @@ export const challengeContent = {
       "CapCut editing lesson (Day 6)",
       "Pricing, contract and pitching lessons (Days 9 to 13)",
     ],
-    addOn: `Add the ${site.templates.name} (${site.templates.price}) at checkout.`,
+    addOn: announced ? `Add the ${site.templates.name} (${site.templates.price}) at checkout.` : "",
     refund: "Refund policy",
     note: skillsNote,
   },
@@ -160,9 +167,11 @@ export const challengeContent = {
 
   final: {
     title: "Fifteen days from now, you could be pitching brands.",
-    meta: `Starts ${c.startDate}`,
+    meta: announced ? `Starts ${c.startDate}` : soon,
     fallback: "Not ready? Send me the free guide",
   },
 
-  sticky: { starts: `Starts ${c.startDate}`, price: priceNow, button: "Join" },
+  sticky: announced
+    ? { starts: `Starts ${c.startDate}`, price: priceNow, button: "Join" }
+    : { starts: "15-Day Challenge", price: "Opening soon", button: "Join the waitlist" },
 };

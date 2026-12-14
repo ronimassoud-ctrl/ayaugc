@@ -115,7 +115,9 @@ const AnnouncementBand = () => {
   const c = site.challenge;
   if (c.status === "closed") return null;
   const waitlist = c.status === "waitlist";
-  const facts = waitlist
+  const facts = !c.announced
+    ? ["Next cohort opening soon", "Waitlist hears first"]
+    : waitlist
     ? [`Starts ${c.startDate}`, "Waitlist gets early access"]
     : c.status === "early-bird"
       ? [`Starts ${c.startDate}`, `Early access until ${c.earlyBirdEnds}`]

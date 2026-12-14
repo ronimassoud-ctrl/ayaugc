@@ -29,8 +29,11 @@ export const site = {
     short: "15-Day Challenge",
     tagline: "From first deal to fully booked",
     // Drives every challenge CTA on the site (see src/config/challenge.ts).
-    // "early-bird" until 4 December (AED 737), then "open" (AED 957; swap the Systeme.io price plan the same day).
-    status: "early-bird" as ChallengeStatus,
+    // "waitlist" since 14 Dec 2026: cohort 1 (7 Dec) is running and the next cohort's strategy is being reworked.
+    status: "waitlist" as ChallengeStatus,
+    // false hides the start date and the price everywhere on the site (Aya, 14 Dec 2026, until the new strategy is
+    // set). Set the next cohort's startDate and prices, then switch back to true.
+    announced: false,
     // Confirmed 1 Dec 2026: full price AED 957, discounted to AED 737. The space after AED is a non-breaking space
     // (U+00A0) so the price never splits across two lines.
     price: "AED 957",

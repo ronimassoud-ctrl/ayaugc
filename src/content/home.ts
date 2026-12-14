@@ -11,7 +11,7 @@ export const homeContent = {
     // Each hero button is labelled by audience so visitors pick their lane before clicking.
     creatorLabel: "Creator?",
     brandLabel: "Brand?",
-    strip: { name: "15-Day UGC Creator Challenge", facts: [`Starts ${c.startDate}`] },
+    strip: { name: "15-Day UGC Creator Challenge", facts: [c.announced ? `Starts ${c.startDate}` : "Next cohort opening soon"] },
     wallLabel: "Photos of Aya at work and stills from her sample videos",
   },
 
@@ -55,7 +55,7 @@ export const homeContent = {
     ],
     dayRange: (from: number, to: number) => `Day ${from} to Day ${to}`,
     link: "See the 15 days",
-    caption: `Starts ${c.startDate} · This is a skills program, not an income guarantee.`,
+    caption: `${c.announced ? `Starts ${c.startDate}` : "Next cohort opening soon"} · This is a skills program, not an income guarantee.`,
   },
 
   brands: {

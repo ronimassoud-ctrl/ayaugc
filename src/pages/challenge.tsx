@@ -190,7 +190,7 @@ const Challenge = () => {
               {t.price.was && <p className="mt-1 text-beige/85"><span className="sr-only">{t.price.wasLabel} </span><s>{t.price.was}</s></p>}
               <p className="supporting mt-2 text-beige/85">{t.price.terms}</p>
               <CheckList items={t.price.includes} onPine className="mt-8 text-start" />
-              <p className="supporting mt-6 text-start text-beige/85">{t.price.addOn}</p>
+              {t.price.addOn && <p className="supporting mt-6 text-start text-beige/85">{t.price.addOn}</p>}
               <div className="mt-8"><Btn to={cta.url} systeme variant="onPine" className="md:w-full">{cta.label}</Btn></div>
               <TermsCaption {...t.price} onPine className="mt-4" />
             </Card>

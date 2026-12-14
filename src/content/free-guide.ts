@@ -22,7 +22,9 @@ export const freeGuideContent = {
   },
   next: {
     title: "Ready for the full plan?",
-    body: `${site.challenge.name} starts ${site.challenge.startDate}.`,
+    body: site.challenge.announced
+      ? `${site.challenge.name} starts ${site.challenge.startDate}.`
+      : `${site.challenge.name}: the next cohort opens soon.`,
     link: "See the 15 days",
   },
 };
